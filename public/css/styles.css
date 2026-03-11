@@ -1,234 +1,291 @@
 /* ================================
-GLOBAL RESET
+THEME VARIABLES
 ================================ */
 
+:root{
+    --bg-color:#0d1117;
+    --text-color:#e6edf3;
+    --card-bg:rgba(255,255,255,0.05);
+    --border-color:rgba(255,255,255,0.1);
+    --primary:#58a6ff;
+}
+
+/* LIGHT MODE */
+body.light-mode{
+    --bg-color:#f5f7fb;
+    --text-color:#1a1a1a;
+    --card-bg:rgba(255,255,255,0.9);
+    --border-color:rgba(0,0,0,0.1);
+    --primary:#2563eb;
+}
+
+/* ================================
+GLOBAL RESET
+================================ */
 *{
-margin:0;
-padding:0;
-box-sizing:border-box;
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
 body{
-font-family:'Inter', sans-serif;
-color:#e6edf3;
-background:#0d1117;
-line-height:1.6;
-overflow-x:hidden;
+    font-family:'Inter', sans-serif;
+    color:var(--text-color);
+    background:var(--bg-color);
+    line-height:1.7;
+    overflow-x:hidden;
 }
 
 /* ================================
 ANIMATED BACKGROUND
 ================================ */
-
 .background{
-position:fixed;
-width:100%;
-height:100%;
-top:0;
-left:0;
-z-index:-1;
-background:
-radial-gradient(circle at 20% 20%, #1f6feb33, transparent 40%),
-radial-gradient(circle at 80% 70%, #ff6a0033, transparent 40%),
-radial-gradient(circle at 50% 50%, #6e40c933, transparent 50%);
-animation: moveBg 20s linear infinite alternate;
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    z-index:-1;
+    background:
+        radial-gradient(circle at 10% 20%, #1f6feb40, transparent 40%),
+        radial-gradient(circle at 80% 70%, #ff6a0040, transparent 40%),
+        radial-gradient(circle at 40% 60%, #6e40c940, transparent 50%);
+    animation: moveBg 18s ease-in-out infinite alternate;
 }
-
 @keyframes moveBg{
-from{ transform:translateY(-20px); }
-to{ transform:translateY(20px); }
+    0%{ transform:translateY(-20px);}
+    100%{ transform:translateY(20px);}
 }
 
 /* ================================
 HEADER
 ================================ */
-
 header{
-padding:60px 20px;
-text-align:center;
+    padding:80px 20px 40px;
+    text-align:center;
 }
 
 header h1{
-font-family:'Orbitron', sans-serif;
-font-size:2.8rem;
-color:#58a6ff;
+    font-family:'Orbitron', sans-serif;
+    font-size:3rem;
+    color:var(--primary);
+    letter-spacing:1px;
 }
 
 .tagline{
-margin-top:10px;
-font-size:1rem;
-color:#9da7b3;
+    margin-top:12px;
+    font-size:1.05rem;
+    color:#9da7b3;
 }
 
+/* ================================
+NAVIGATION
+================================ */
 nav{
-margin-top:25px;
+    margin-top:30px;
 }
 
 nav a{
-text-decoration:none;
-color:#e6edf3;
-margin:0 12px;
-font-size:0.95rem;
-position:relative;
+    text-decoration:none;
+    color:var(--text-color);
+    margin:0 15px;
+    font-size:0.95rem;
+    font-weight:500;
+    position:relative;
+    transition:0.3s;
 }
-
+nav a:hover{
+    color:var(--primary);
+}
 nav a::after{
-content:'';
-width:0;
-height:2px;
-background:#58a6ff;
-position:absolute;
-left:0;
-bottom:-5px;
-transition:.3s;
+    content:'';
+    width:0;
+    height:2px;
+    background:var(--primary);
+    position:absolute;
+    left:0;
+    bottom:-6px;
+    transition:0.3s;
+}
+nav a:hover::after{
+    width:100%;
 }
 
-nav a:hover::after{
-width:100%;
+/* ================================
+THEME TOGGLE BUTTON
+================================ */
+.theme-btn{
+    margin-left:15px;
+    padding:7px 12px;
+    border-radius:8px;
+    border:none;
+    cursor:pointer;
+    background:#1f2937;
+    color:white;
+    font-size:16px;
+    transition:.3s;
+}
+.theme-btn:hover{
+    transform:scale(1.1);
 }
 
 /* ================================
 BUTTON
 ================================ */
-
 .mytestbtn{
-margin-left:15px;
-padding:8px 16px;
-border:none;
-border-radius:8px;
-background:#2ea043;
-color:white;
-cursor:pointer;
-transition:.3s;
+    margin-left:15px;
+    padding:9px 18px;
+    border:none;
+    border-radius:8px;
+    background:linear-gradient(135deg,#2ea043,#3fb950);
+    color:white;
+    font-weight:500;
+    cursor:pointer;
+    transition:all .25s ease;
 }
-
 .mytestbtn:hover{
-transform:translateY(-2px);
-background:#3fb950;
+    transform:translateY(-3px);
+    box-shadow:0 8px 20px rgba(63,185,80,.35);
 }
 
 /* ================================
 MAIN SECTIONS
 ================================ */
-
 main{
-width:90%;
-max-width:1000px;
-margin:auto;
-padding-bottom:60px;
+    width:90%;
+    max-width:1050px;
+    margin:auto;
+    padding-bottom:80px;
 }
 
 section{
-margin:40px 0;
+    margin:50px 0;
 }
 
 /* ================================
 GLASS CARD
 ================================ */
-
 .glass-card{
-background:rgba(255,255,255,0.05);
-backdrop-filter:blur(10px);
-border:1px solid rgba(255,255,255,0.1);
-border-radius:14px;
-padding:30px;
-transition:.3s;
+    background:var(--card-bg);
+    backdrop-filter:blur(12px);
+    border:1px solid var(--border-color);
+    border-radius:16px;
+    padding:35px;
+    transition:all .3s ease;
 }
-
 .glass-card:hover{
-transform:translateY(-4px);
-border-color:#58a6ff55;
+    transform:translateY(-6px);
+    border-color:var(--primary)60;
+    box-shadow:0 15px 40px rgba(0,0,0,.4);
 }
 
 /* ================================
 TITLES
 ================================ */
-
 h2{
-font-size:1.6rem;
-margin-bottom:15px;
-color:#58a6ff;
+    font-size:1.7rem;
+    margin-bottom:18px;
+    color:var(--primary);
 }
-
 h3{
-margin-top:10px;
-margin-bottom:8px;
+    margin-top:12px;
+    margin-bottom:8px;
+    font-weight:600;
 }
 
 /* ================================
 SKILLS GRID
 ================================ */
-
 .skills-grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:20px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:25px;
+    margin-top:20px;
 }
-
 .skill-category ul{
-list-style:none;
+    list-style:none;
 }
-
 .skill-category li{
-margin-bottom:6px;
-color:#c9d1d9;
+    margin-bottom:8px;
+    color:#c9d1d9;
 }
 
 /* ================================
 PROJECTS
 ================================ */
-
 .project{
-margin-bottom:20px;
+    margin-bottom:25px;
+    padding-bottom:15px;
+    border-bottom:1px solid rgba(255,255,255,.05);
 }
-
+.project:last-child{
+    border:none;
+}
 .project .desc{
-color:#c9d1d9;
-margin:5px 0;
+    color:#c9d1d9;
+    margin:6px 0;
 }
-
 .tech{
-font-size:0.85rem;
-color:#8b949e;
+    font-size:.85rem;
+    color:#8b949e;
 }
 
 /* ================================
 CONTACT
 ================================ */
-
 .contact-card p{
-margin-bottom:8px;
+    margin-bottom:10px;
 }
-
 .contact-card a{
-color:#58a6ff;
-text-decoration:none;
+    color:var(--primary);
+    text-decoration:none;
 }
-
 .contact-card a:hover{
-text-decoration:underline;
+    text-decoration:underline;
 }
 
+/* ================================
+OUTLINE BUTTON
+================================ */
 .btn-outline{
-display:inline-block;
-margin-top:10px;
-padding:8px 16px;
-border:1px solid #58a6ff;
-border-radius:8px;
-color:#58a6ff;
-transition:.3s;
+    display:inline-block;
+    margin-top:12px;
+    padding:9px 18px;
+    border:1px solid var(--primary);
+    border-radius:8px;
+    color:var(--primary);
+    font-size:0.9rem;
+    transition:all .25s ease;
 }
-
-.btn-outline:hover
+.btn-outline:hover{
+    background:var(--primary);
+    color:var(--bg-color);
+    box-shadow:0 6px 20px rgba(88,166,255,.35);
+}
 
 /* ================================
 FOOTER
 ================================ */
-
 footer{
-text-align:center;
-padding:20px;
-color:#8b949e;
-font-size:0.9rem;
-border-top:1px solid rgba(255,255,255,0.08);
+    text-align:center;
+    padding:25px;
+    color:#8b949e;
+    font-size:.9rem;
+    border-top:1px solid rgba(255,255,255,.05);
+}
+
+/* ================================
+RESPONSIVE
+================================ */
+@media (max-width:768px){
+    header h1{
+        font-size:2.3rem;
+    }
+    nav a{
+        display:inline-block;
+        margin:8px;
+    }
+    .skills-grid{
+        grid-template-columns:1fr;
+    }
 }

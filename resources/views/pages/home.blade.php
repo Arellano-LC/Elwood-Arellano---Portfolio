@@ -126,11 +126,16 @@
     </p>
 
     <p>GitHub:
-        <a href="https://github.com/tetsuyaelwood" target="_blank">
-            github.com/tetsuyaelwood
+        <a href="https://github.com/Arellano-LC/Elwood-Arellano---Portfolio.git" target="_blank">
+            github.com/Arellano-LC
         </a>
     </p>
-
+    <p>LinkedIn:
+        <a href="https://www.linkedin.com/in/elwood-arellano-a55080315/" target="_blank">
+            linkedin.com/in/elwood-arellano
+        </a>
+        <p>Contact: +63 965 235 6711</p>
+    </p>
     <p>Location: Cagayan De Oro City, Philippines</p>
 
     <p>
